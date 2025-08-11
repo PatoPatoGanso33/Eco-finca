@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Servicios | Eco-finca El Recreo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/a2e5e6ea7c.js" crossorigin="anonymous"></script>
+  <style>
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+      padding: 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.3s ease;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.03);
+    }
+
+    .about {
+      max-width: 900px;
+      margin: auto;
+      padding: 2rem;
+      text-align: center;
+    }
+
+    .about ul {
+      list-style: disc;
+      text-align: left;
+      padding-left: 2rem;
+    }
+
+    /* Modal para ver imagen en grande */
+    .image-modal {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.85);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 9999;
+    }
+
+    .image-modal.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .image-modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+      animation: zoomIn 0.3s ease;
+    }
+
+    @keyframes zoomIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🟡 Eco-finca El Recreo</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="experiencias.html">Experiencias</a></li>
+        <li><a href="fundacion.html">Fundación</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="about">
+    <h2>Servicios</h2>
+    <p>En Eco-finca El Recreo ofrecemos servicios integrales que combinan la conservación ambiental con el bienestar de nuestros visitantes. Todos los servicios están diseñados bajo principios de sostenibilidad, respeto por la naturaleza y armonía espiritual.</p>
+    <ul>
+      <li>Hospedaje en cabañas ecológicas</li>
+      <li>Retiros de bienestar y meditación</li>
+      <li>Experiencias de caficultura agroecológica</li>
+      <li>Sesiones de medicina ancestral y ceremonias guiadas</li>
+      <li>Caminatas ecológicas y avistamiento de aves</li>
+      <li>Biblioteca ambiental y actividades educativas</li>
+    </ul>
+    <p> </p>
+    <p>Todos nuestros servicios están pensados para fomentar la reconexión con uno mismo y con la Madre Tierra.</p>
+  </section>
+
+  <section class="gallery">
+    <img src="Images/1.avif" alt="Servicio 1" />
+    <img src="Images/3.jpeg" alt="Servicio 3" />
+    <img src="Images/2.avif" alt="Servicio 2" />
+    <img src="Images/5.avif" alt="Servicio 4" />
+  </section>
+
+  <section class="cta">
+    <h2>¿Listo para vivir una experiencia transformadora?</h2>
+    <a href="https://wa.me/573157433353?text=¡Hola!%20Quiero%20más%20información%20sobre%20la%20Eco-finca%20El%20Recreo." 
+       class="btn cta-btn" 
+       target="_blank" 
+       rel="noopener noreferrer">
+       Contáctanos
+    </a>
+  </section>
+
+  <footer>
+    <p>© 2025 Eco-finca El Recreo · Pitalito, Colombia ·</p>
+  </footer>
+
+  <!-- Modal para ampliar imágenes -->
+  <div class="image-modal" id="imageModal">
+    <img src="" alt="Imagen ampliada" id="modalImage">
+  </div>
+
+  <script>
+    const images = document.querySelectorAll('.gallery img');
+    const modal = document.getElementById('imageModal');
+    const modalImg = document.getElementById('modalImage');
+
+    images.forEach(img => {
+      img.addEventListener('click', () => {
+        modal.classList.add('active');
+        modalImg.src = img.src;
+        modalImg.alt = img.alt;
+      });
+    });
+
+    modal.addEventListener('click', () => {
+      modal.classList.remove('active');
+    });
+  </script>
+</body>
+</html>

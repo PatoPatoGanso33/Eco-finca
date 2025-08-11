@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fundación | Eco-finca El Recreo</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&display=swap" rel="stylesheet" />
+  <script src="https://kit.fontawesome.com/a2e5e6ea7c.js" crossorigin="anonymous"></script>
+  <style>
+    /* ==== Estilos del Álbum Fotográfico ==== */
+    .photo-album {
+      padding: 50px 20px;
+      background: rgba(255, 255, 255, 0.3);
+      color: white;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    .photo-album h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      font-weight: 600;
+    }
+
+    .album-container {
+      overflow: hidden;
+      position: relative;
+    }
+
+    .album-track {
+      display: flex;
+      animation: scrollAlbum 20s linear infinite;
+    }
+
+    .album-track img {
+      height: 300px; /* altura uniforme */
+      width: auto;
+      object-fit: cover;
+      margin: 0 10px;
+      border-radius: 12px;
+      box-shadow: 0 4px 20px rgba(255, 255, 255, 0.3);
+      transition: transform 0.3s ease;
+    }
+
+    .album-track img:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes scrollAlbum {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="logo">🟡 Eco-finca El Recreo</div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="nosotros.html">Nosotros</a></li>
+        <li><a href="servicios.html">Servicios</a></li>
+        <li><a href="experiencias.html">Experiencias</a></li>
+        <li><a class="active" href="fundacion.html">Fundación</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="about">
+    <h2>Fundación Vida al Río</h2>
+    <p>Fundada en octubre de 2015 por Dora Lucía Ruiz, la Fundación Vida al Río es una iniciativa de conservación que trabaja en la recuperación de las quebradas, vertientes y nacederos que alimentan el río Guarapas.</p>
+    <p>Entre sus actividades destacadas se encuentran:</p>
+    <ul>
+      <li>Restauración ecológica de nacederos y riachuelos</li>
+      <li>Educación ambiental con niños a través del grupo “Guardianes del Bosque y del Agua”</li>
+      <li>Biblioteca pública ambiental con más de 2.000 libros</li>
+      <li>Instalación de sistemas de descontaminación en fincas vecinas</li>
+      <li>Alianzas con la CAM, alcaldía municipal y entidades educativas</li>
+    </ul>
+    <p>La Fundación es un eje vital en el compromiso de El Recreo por un futuro sustentable y un territorio más consciente del valor del agua, el bosque y la vida.</p>
+  </section>
+
+  <!-- Álbum Fotográfico en Movimiento -->
+  <section class="photo-album">
+    <div class="album-container">
+      <div class="album-track">
+        <img src="Images/mantis.jpg" alt="mantis" />
+        <img src="Images/mujer.jpg" alt="mujer" />
+        <img src="Images/pajaro.jpeg" alt="pájaro" />
+        <img src="Images/eco.jpg" alt="eco-finca" />
+        <!-- duplicadas para scroll infinito -->
+        <img src="Images/mantis.jpg" alt="mantis" />
+        <img src="Images/mujer.jpg" alt="mujer" />
+        <img src="Images/pajaro.jpeg" alt="pájaro" />
+        <img src="Images/eco.jpg" alt="eco-finca" />
+      </div>
+    </div>
+  </section>
+
+  <section class="cta">
+    <h2>¿Listo para vivir una experiencia transformadora?</h2>
+    <a href="https://wa.me/573157433353?text=¡Hola!%20Quiero%20más%20información%20sobre%20la%20Eco-finca%20El%20Recreo." 
+       class="btn cta-btn" 
+       target="_blank" 
+       rel="noopener noreferrer">
+       Contáctanos
+    </a>
+  </section>
+
+  <footer>
+    <p>© 2025 Eco-finca El Recreo · Pitalito, Colombia ·</p>
+  </footer>
+</body>
+</html>
